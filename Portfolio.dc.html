@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- SEO: static so crawlers and link previews read it without running JavaScript -->
-<title>Portfolio: Powder Brow &amp; Fine Line Tattoo Results | Brows by Carly</title>
-<meta name="description" content="Healed and fresh powder brow results, brow mapping and fine line tattoos by Carly Campbell. Studios in San Diego and Campbell, CA.">
+<title>Portfolio: Brow Results | Brows by Carly</title>
+<meta name="description" content="Healed and fresh powder brow results and brow mapping by Carly Campbell. Studios in San Diego and Campbell, CA.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.browsbycarly.com/portfolio">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Brows by Carly">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://www.browsbycarly.com/portfolio">
-<meta property="og:title" content="Portfolio: Powder Brow &amp; Fine Line Tattoo Results | Brows by Carly">
-<meta property="og:description" content="Healed and fresh powder brow results, brow mapping and fine line tattoos by Carly Campbell. Studios in San Diego and Campbell, CA.">
+<meta property="og:title" content="Portfolio: Brow Results | Brows by Carly">
+<meta property="og:description" content="Healed and fresh powder brow results and brow mapping by Carly Campbell. Studios in San Diego and Campbell, CA.">
 <meta property="og:image" content="https://www.browsbycarly.com/og-portfolio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -86,7 +86,7 @@ img{display:block;max-width:100%}
       <p style="margin:0;max-width:440px;font-size:18px;line-height:1.7;text-wrap:pretty">Fresh brows look darker and sharper. They soften 30–50% as they heal. More on <a href="https://www.instagram.com/browsbycarlyc">@browsbycarlyc</a></p>
     </div>
     <div role="tablist" aria-label="Filter results" style="display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #15120F">
-      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="6">
+      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
         <button role="tab" aria-selected="{{ f.on }}" onClick="{{ f.pick }}" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:11px 18px;min-height:20px;border:1px solid #15120F;border-radius:999px;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:{{ f.bg }};color:{{ f.fg }}">{{ f.label }}<span style="font-size:11px;opacity:.6">{{ f.count }}</span></button>
       </sc-for>
     </div>
@@ -156,7 +156,7 @@ img{display:block;max-width:100%}
 </sc-if>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Masonry&quot;,&quot;Uniform&quot;],&quot;default&quot;:&quot;Masonry&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Airy&quot;,&quot;Medium&quot;,&quot;Dense&quot;],&quot;default&quot;:&quot;Medium&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
-const B = 'photos/client-results-brows/', T = 'photos/tiny-tattoos/';
+const B = 'photos/client-results-brows/';
 const PHOTOS = [
   { src: B + 'powder-brows-client-2026-12.jpg', alt: 'Powder brows by Carly', tag: 'Powder brows' },
   { src: B + 'combo-brows-client-2026-12.jpg', alt: 'Combo brows by Carly', tag: 'Combo brows' },
@@ -166,22 +166,18 @@ const PHOTOS = [
   { src: B + 'brow-mapping-before-after-2021.jpg', alt: 'Brows before and after the procedure', tag: 'Before / After' },
   { src: B + 'client-fresh-brows-05.jpg', alt: 'Fresh powder brows right after the appointment', tag: 'Fresh' },
   { src: B + 'healed-ombre-brow-closeup.jpg', alt: 'Healed ombré brow close-up', tag: 'Healed' },
-  { src: T + 'fine-line-rose-forearm-with-stencil.jpg', alt: 'Fine line rose tattoo on the forearm', tag: 'Tattoos' },
   { src: B + 'client-mapping-gloved-hand.jpg', alt: 'Brow mapping lines before pigment', tag: 'Mapping' },
   { src: B + 'client-ombre-brows-01.jpg', alt: 'Fresh ombré brows', tag: 'Fresh' },
   { src: B + 'client-healed-touch-up-pink-top.jpg', alt: 'Healed brows at a touch-up visit', tag: 'Healed' },
   { src: B + 'client-fresh-brows-03.jpg', alt: 'Fresh powder brows', tag: 'Fresh' },
-  { src: T + 'fine-line-wrist-floral.jpg', alt: 'Fine line floral tattoo on the wrist', tag: 'Tattoos' },
   { src: B + 'healed-brow-closeup-02.jpg', alt: 'Healed brow close-up', tag: 'Healed' },
   { src: B + 'client-in-chair-mapping.jpg', alt: 'Brow mapping in the chair', tag: 'Mapping' },
   { src: B + 'client-fresh-brows-04.jpg', alt: 'Fresh powder brows', tag: 'Fresh' },
   { src: B + 'brow-and-lash-closeup.jpg', alt: 'Healed brow and lash close-up', tag: 'Healed' },
-  { src: T + 'tiny-moon-hand.jpg', alt: 'Tiny moon tattoo on the hand', tag: 'Tattoos' },
   { src: B + 'client-fresh-brows-06.jpg', alt: 'Fresh powder brows', tag: 'Fresh' },
   { src: B + 'client-disco-cake-ombre-brows.jpg', alt: 'Client celebrating with fresh ombré brows', tag: 'Fresh' },
   { src: B + 'client-fresh-microbladed-gloved.jpg', alt: 'Fresh brows checked with a gloved hand', tag: 'Fresh' },
   { src: B + 'client-touch-up-mapping.jpg', alt: 'Brow mapping at a touch-up', tag: 'Mapping' },
-  { src: T + 'color-cartoon-tattoo.jpg', alt: 'Small color tattoo', tag: 'Tattoos' }
 ];
 const P = 'instagram/posts/';
 const REELS = [
@@ -197,7 +193,7 @@ const REELS = [
   ['DbhF6DVvYtS', '2026-08-02', 'Aug 2', 'I forgive you, but you brows might take a little longer'],
   ['Dc4FV2iPqQE', '2026-09-04', 'Sep 4', 'We don’t know her']
 ].map(([c, d, date, caption]) => ({ url: 'https://www.instagram.com/p/' + c + '/', src: P + d + '_' + c + '_0_cover.jpg', date, caption }));
-const FILTERS = ['All', 'Healed', 'Fresh', 'Before / After', 'Mapping', 'Tattoos'];
+const FILTERS = ['All', 'Healed', 'Fresh', 'Before / After', 'Mapping'];
 class Component extends DCLogic {
   state = { filter: 'All', lb: -1 };
   onKey = e => {
