@@ -44,6 +44,10 @@ a:hover{color:#6B5A4E}
 img{display:block;max-width:100%}
 #results figure img{filter:url("/photos/hair-strokes-highlights.svg#soften")}
 #results img[src$="powder-brow-result-1.jpg"],#results img[src$="powder-brow-result-4.jpg"]{filter:url("/photos/hair-strokes-highlights.svg#soften") saturate(.94)}
+#results>div{grid-template-columns:minmax(0,1fr)}
+#powder-results-strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(80%,400px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.powder-results-controls{display:flex;gap:8px;justify-content:flex-end;margin-bottom:-16px}
+.powder-results-controls button{width:44px;height:44px;border:1px solid currentColor;background:transparent;color:#15120F;border-radius:50%;font-size:21px;cursor:pointer}
 </style>
 </helmet>
 
@@ -194,7 +198,11 @@ img{display:block;max-width:100%}
       <h2 style="margin:0;font-weight:400;font-size:clamp(36px,4.4vw,60px);line-height:1.05;text-transform:uppercase">Powder brow <em style="text-transform:none">results</em></h2>
       <a href="https://www.instagram.com/browsbycarlyc" style="font-family:'Jost',sans-serif;font-size:14px;letter-spacing:.06em">More on @browsbycarlyc</a>
     </div>
-    <div data-mstack="grid" style="display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min(72vw,260px),1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1 * clamp(20px,4vw,48px));padding:0 clamp(20px,4vw,48px);scroll-padding:0 clamp(20px,4vw,48px)">
+    <div class="powder-results-controls" aria-label="Gallery controls">
+      <button type="button" aria-label="Previous result" aria-controls="powder-results-strip" onClick="{{ previousResult }}">←</button>
+      <button type="button" aria-label="Next result" aria-controls="powder-results-strip" onClick="{{ nextResult }}">→</button>
+    </div>
+    <div id="powder-results-strip" role="region" aria-label="Powder brow result photos" tabindex="0">
       <figure style="margin:0;position:relative;scroll-snap-align:start"><img src="photos/client-results-brows/powder-brow-result-1.jpg" alt="Softly arched powder brows with tapered tails" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px"></figure>
       <figure style="margin:0;position:relative;scroll-snap-align:start"><img src="photos/client-results-brows/powder-brow-result-2.jpg" alt="Powder brows with a soft shaded finish" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px"></figure>
       <figure style="margin:0;position:relative;scroll-snap-align:start"><img src="photos/client-results-brows/powder-brows-client-2026-12.jpg" alt="Defined powder brows with a high arch" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px"></figure>
@@ -300,9 +308,14 @@ class Component extends DCLogic {
     document.head.appendChild(s); this.ld = s;
   }
   componentWillUnmount() { if (this.ld) this.ld.remove(); }
+  scrollResults(direction) {
+    const strip = document.getElementById('powder-results-strip');
+    const step = strip.children[1].offsetLeft - strip.children[0].offsetLeft;
+    strip.scrollBy({left: direction * step, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }
   renderVals() {
     const f = this.state.faq;
-    return { faqs: FAQS.map(([q, a], i) => ({ q, a, open: f === i, sign: f === i ? '−' : '+', toggle: () => this.setState(s => ({ faq: s.faq === i ? -1 : i })) })) };
+    return { previousResult: () => this.scrollResults(-1), nextResult: () => this.scrollResults(1), faqs: FAQS.map(([q, a], i) => ({ q, a, open: f === i, sign: f === i ? '−' : '+', toggle: () => this.setState(s => ({ faq: s.faq === i ? -1 : i })) })) };
   }
 }
 </script>
