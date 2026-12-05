@@ -44,6 +44,9 @@ img{display:block;max-width:100%}
 .saline-comparison figure{display:block!important}
 .saline-comparison img{display:block;width:100%;height:auto;aspect-ratio:auto!important;object-fit:contain!important;transform:none!important}
 .saline-comparison figcaption{position:static!important;width:fit-content;margin:8px auto 0}
+/* Match the viewing angle and brow size of the Hair Strokes After portrait. */
+img[src$="hair-strokes-before-6860.jpg"].stage-portrait { transform:translate(24%,-6%) rotate(-148deg) scale(2); }
+img[src$="hair-strokes-healed-5912.jpeg"].stage-portrait { transform:translate(1%,14%) rotate(14deg) scale(2.05); }
 </style>
 </helmet>
 
@@ -107,7 +110,7 @@ img{display:block;max-width:100%}
           <section aria-label="{{ stage.label }}" style="min-width:0;display:grid;gap:12px">
             <sc-for list="{{ stage.photos }}" as="p">
               <button onClick="{{ p.open }}" aria-label="View larger: {{ p.alt }}" style="all:unset;cursor:zoom-in;display:block;position:relative;width:100%;border-radius:clamp(10px,2vw,20px);overflow:hidden;background:#DCD4CC">
-                <img loading="lazy" decoding="async" src="{{ p.src }}" alt="{{ p.alt }}" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block">
+                <img class="stage-portrait" loading="lazy" decoding="async" src="{{ p.src }}" alt="{{ p.alt }}" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block">
                 <span style="position:absolute;left:6%;top:5%;background:#F3EDE5;color:#15120F;border-radius:999px;padding:4px 8px;font-family:Jost,sans-serif;font-size:clamp(10px,1vw,12px);letter-spacing:.12em;text-transform:uppercase">{{ p.stage }}</span>
               </button>
             </sc-for>
