@@ -87,7 +87,7 @@ img{display:block;max-width:100%}
       <p style="margin:0;max-width:440px;font-size:18px;line-height:1.7;text-wrap:pretty">Fresh brows look darker and sharper. They soften 30–50% as they heal. More on <a href="https://www.instagram.com/browsbycarlyc">@browsbycarlyc</a></p>
     </div>
     <div role="tablist" aria-label="Filter results by service" style="display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #15120F">
-      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="8">
+      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
         <button role="tab" aria-selected="{{ f.on }}" onClick="{{ f.pick }}" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:11px 18px;min-height:20px;border:1px solid #15120F;border-radius:999px;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:{{ f.bg }};color:{{ f.fg }}">{{ f.label }}<span style="font-size:11px;opacity:.6">{{ f.count }}</span></button>
       </sc-for>
     </div>
@@ -169,16 +169,7 @@ const PHOTOS = [
   { src: B + 'client-disco-cake-ombre-brows.jpg', alt: 'Client celebrating with fresh ombré brows', tag: 'Powder brows' },
   { src: B + 'nano-brows-client-original-2026-11.jpg', alt: 'Nano brow hair strokes by Carly', tag: 'Nano brows' },
   { src: B + 'healed-brow-closeup-02.jpg', alt: 'Healed brow close-up', tag: 'Nano brows' },
-  { src: B + 'combo-brows-client-2026-12.jpg', alt: 'Combo brows by Carly', tag: 'Combo brows' },
-  { src: B + 'brow-and-lash-closeup.jpg', alt: 'Healed brow and lash close-up', tag: 'Combo brows' },
   { src: B + 'saline-lightening-brightened.webp', alt: 'Brow pigment before and after saline lightening', tag: 'Saline removal' },
-  { src: B + 'client-healed-touch-up-pink-top.jpg', alt: 'Healed brows at a touch-up visit', tag: 'Touch-ups' },
-  { src: B + 'client-touch-up-mapping.jpg', alt: 'Brow mapping at a touch-up', tag: 'Touch-ups' },
-  { src: B + 'client-mapping-white-outline.webp', alt: 'White mapping lines outline the planned brow shape', tag: 'Brow mapping' },
-  { src: B + 'client-in-chair-mapping.jpg', alt: 'Brow mapping in the chair', tag: 'Brow mapping' },
-  { src: B + 'client-natural-healed-07.jpg', alt: 'Soft, natural healed brows', tag: 'Other brow results' },
-  { src: B + 'brow-mapping-before-after-2021.jpg', alt: 'Brows before and after the procedure', tag: 'Other brow results' },
-  { src: B + 'client-fresh-microbladed-gloved.jpg', alt: 'Fresh brows checked with a gloved hand', tag: 'Other brow results' },
 ];
 const P = 'instagram/posts/';
 const REELS = [
@@ -194,9 +185,9 @@ const REELS = [
   ['DbhF6DVvYtS', '2026-08-02', 'Aug 2', 'I forgive you, but you brows might take a little longer'],
   ['Dc4FV2iPqQE', '2026-09-04', 'Sep 4', 'We don’t know her']
 ].map(([c, d, date, caption]) => ({ url: 'https://www.instagram.com/p/' + c + '/', src: P + d + '_' + c + '_0_cover.jpg', date, caption }));
-const FILTERS = ['All', ...new Set(PHOTOS.map(photo => photo.tag))];
+const FILTERS = [...new Set(PHOTOS.map(photo => photo.tag))];
 class Component extends DCLogic {
-  state = { filter: 'All', lb: -1 };
+  state = { filter: FILTERS[0], lb: -1 };
   onKey = e => {
     if (this.state.lb < 0) return;
     if (e.key === 'Escape') this.setLb(-1);
@@ -222,7 +213,7 @@ class Component extends DCLogic {
     }
   }
   componentWillUnmount() { window.removeEventListener('keydown', this.onKey); clearInterval(this.reelTimer); document.body.style.overflow = ''; }
-  list() { const f = this.state.filter; return f === 'All' ? PHOTOS : PHOTOS.filter(p => p.tag === f); }
+  list() { const f = this.state.filter; return PHOTOS.filter(p => p.tag === f); }
   setLb(i) { document.body.style.overflow = i >= 0 ? 'hidden' : ''; this.setState({ lb: i }); }
   step(d) { const n = this.list().length; this.setState(s => ({ lb: (s.lb + d + n) % n })); }
   renderVals() {
@@ -234,7 +225,7 @@ class Component extends DCLogic {
     return {
       filters: FILTERS.map(label => ({
         label, on: filter === label ? 'true' : 'false',
-        count: label === 'All' ? PHOTOS.length : PHOTOS.filter(p => p.tag === label).length,
+        count: PHOTOS.filter(p => p.tag === label).length,
         pick: () => this.setState({ filter: label }),
         bg: filter === label ? '#15120F' : 'transparent', fg: filter === label ? '#F3EDE5' : '#15120F'
       })),
