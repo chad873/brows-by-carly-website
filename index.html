@@ -44,6 +44,11 @@ body{margin:0;background:#F3EDE5;color:#15120F;font-family:'Playfair Display',Ge
 a{color:#15120F;text-underline-offset:4px}
 a:hover{color:#6B5A4E}
 img{display:block;max-width:100%}
+#services .saline-offer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+#services .saline-offer > div:first-child{grid-column:1/-1;aspect-ratio:1402/1122!important}
+#services .saline-offer > img{position:static!important;grid-column:2;grid-row:2;width:clamp(64px,10vw,100px)!important}
+#services .saline-offer > div:last-child{grid-column:1;grid-row:2;margin:0!important}
+@media(max-width:480px){#services .saline-offer{grid-template-columns:1fr}#services .saline-offer > img{grid-column:1;justify-self:end}#services .saline-offer > div:last-child{grid-row:3}}
 </style>
 </helmet>
 
@@ -138,7 +143,7 @@ img{display:block;max-width:100%}
       <a href="https://www.vagaro.com/browsbycarlysd" style="margin-top:36px;display:inline-flex;align-items:center;justify-content:center;padding:18px 34px;background:#15120F;color:#F3EDE5;border-radius:10px;font-family:'Jost',sans-serif;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;text-decoration:none" style-hover="background:#3A322C;color:#F3EDE5">Book San Diego</a>
     </div>
 
-    <div data-reveal="0" style="position:relative;width:100%;max-width:560px;margin:0 auto">
+    <div class="{{ offerPhotoClass }}" data-reveal="0" style="position:relative;width:100%;max-width:560px;margin:0 auto">
       <div style="position:relative;aspect-ratio:4/5;border-radius:30px;overflow:hidden;background:#DCD4CC">
         <img loading="lazy" decoding="async" src="photos/studio/brow-consultation.jpg" alt="Carly examining a client's brow during a consultation" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s ease;opacity:{{ op0 }}">
         <img loading="lazy" decoding="async" src="photos/carly-brand-shoot-2025/four-women-heads-together.jpg" alt="Four women lying head to head with soft, natural brows" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s ease;opacity:{{ op1 }}">
@@ -671,6 +676,7 @@ class Component extends DCLogic {
     const script = (this.props.headlineFont ?? 'Script') === 'Script';
     const v = {
       serifHeadline: !script, scriptHeadline: script,
+      offerPhotoClass: img === 2 ? 'saline-offer' : '',
       wide: !narrow, narrow, showBar: narrow && scrolled && !this.state.menuOpen,
       menuOpen: this.state.menuOpen, openMenu: () => this.setMenu(true), closeMenu: () => this.setMenu(false),
       feedPosts: this.state.feedPosts, feedLoading: this.state.feedLoading, feedError: this.state.feedError,
