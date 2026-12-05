@@ -47,6 +47,8 @@ img{display:block;max-width:100%}
 .saline-comparison button:has(img[src$="saline-removal-brow-comparison.jpg"]){position:relative!important}
 .saline-comparison img[src$="saline-removal-brow-comparison.jpg"]{object-fit:cover!important;object-position:center top}
 .saline-comparison button:has(img[src$="saline-removal-brow-comparison.jpg"])::after{content:"";position:absolute;inset:50% 0 0;pointer-events:none;background:url("/photos/client-results-brows/saline-removal-brow-comparison.jpg") center 88% / 100% auto no-repeat}
+img[src$="saline-removal-brow-comparison.jpg"],
+.saline-comparison button:has(img[src$="saline-removal-brow-comparison.jpg"])::after{filter:url("/photos/hair-strokes-highlights.svg#soften")}
 .saline-comparison figcaption{position:static!important;width:fit-content;margin:8px auto 0}
 /* Match the viewing angle and brow size of the Hair Strokes After portrait. */
 img[src$="hair-strokes-before-6860.jpg"].stage-portrait { transform:translate(24%,-6%) rotate(-148deg) scale(2); }
