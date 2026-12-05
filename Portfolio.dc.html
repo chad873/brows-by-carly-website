@@ -98,11 +98,11 @@ img{display:block;max-width:100%}
     <sc-if value="{{ staged }}">
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,24px);align-items:start">
         <sc-for list="{{ stages }}" as="stage" hint-placeholder-count="3">
-          <section style="min-width:0;display:grid;gap:12px">
-            <h2 style="margin:0;font-size:clamp(18px,2.4vw,30px);font-weight:400">{{ stage.label }}</h2>
+          <section aria-label="{{ stage.label }}" style="min-width:0;display:grid;gap:12px">
             <sc-for list="{{ stage.photos }}" as="p">
-              <button onClick="{{ p.open }}" aria-label="View larger: {{ p.alt }}" style="all:unset;cursor:zoom-in;display:block;width:100%;border-radius:clamp(10px,2vw,20px);overflow:hidden;background:#DCD4CC">
-                <img loading="lazy" decoding="async" src="{{ p.src }}" alt="{{ p.alt }}" style="width:100%;aspect-ratio:4/5;object-fit:cover">
+              <button onClick="{{ p.open }}" aria-label="View larger: {{ p.alt }}" style="all:unset;cursor:zoom-in;display:block;position:relative;width:100%;border-radius:clamp(10px,2vw,20px);overflow:hidden;background:#DCD4CC">
+                <img loading="lazy" decoding="async" src="{{ p.src }}" alt="{{ p.alt }}" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block">
+                <span style="position:absolute;left:6%;top:5%;background:#F3EDE5;color:#15120F;border-radius:999px;padding:4px 8px;font-family:Jost,sans-serif;font-size:clamp(10px,1vw,12px);letter-spacing:.12em;text-transform:uppercase">{{ p.stage }}</span>
               </button>
             </sc-for>
           </section>
@@ -179,7 +179,6 @@ const PHOTOS = [
   { src: B + 'client-fresh-brows-03.jpg', alt: 'Fresh powder brows', tag: 'Powder brows', stage: 'After' },
   { src: B + 'client-fresh-brows-04.jpg', alt: 'Fresh powder brows', tag: 'Powder brows', stage: 'After' },
   { src: B + 'client-fresh-brows-06.jpg', alt: 'Fresh powder brows', tag: 'Powder brows', stage: 'After' },
-  { src: B + 'client-disco-cake-ombre-brows.jpg', alt: 'Client celebrating with fresh ombré brows', tag: 'Powder brows', stage: 'After' },
   { src: B + 'nano-brows-client-original-2026-11.jpg', alt: 'Brow hair strokes by Carly', tag: 'Hair strokes', stage: 'After' },
   { src: B + 'healed-brow-closeup-02.jpg', alt: 'Healed brow close-up', tag: 'Hair strokes', stage: 'Healed' },
   { src: B + 'saline-lightening-brightened.webp', alt: 'Brow pigment before and after saline lightening', tag: 'Saline removal' },
