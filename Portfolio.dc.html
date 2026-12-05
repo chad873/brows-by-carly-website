@@ -39,8 +39,8 @@ a:hover{color:#6B5A4E}
 img{display:block;max-width:100%}
 @media (max-width:640px){.portfolio-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}.portfolio-photo-grid figcaption{left:6px !important;top:6px !important;font-size:10px !important;padding:4px 8px !important}}
 /* Show the entire saline comparison at its original proportions. */
-.saline-comparison{width:min(100%,540px);margin-inline:auto}
-.saline-comparison.saline-comparison{display:block!important;columns:auto!important}
+.saline-comparison{width:min(100%,1096px);margin-inline:auto}
+.saline-comparison.saline-comparison{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start;gap:clamp(8px,2vw,16px)!important}
 .saline-comparison figure{display:block!important}
 .saline-comparison img{display:block;width:100%;height:auto;aspect-ratio:auto!important;object-fit:contain!important;transform:none!important}
 .saline-comparison figcaption{position:static!important;width:fit-content;margin:8px auto 0}
