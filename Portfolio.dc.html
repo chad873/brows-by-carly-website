@@ -37,6 +37,7 @@ body{margin:0;background:#F3EDE5;color:#15120F;font-family:'Playfair Display',Ge
 a{color:#15120F;text-underline-offset:4px}
 a:hover{color:#6B5A4E}
 img{display:block;max-width:100%}
+@media (max-width:640px){.portfolio-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}.portfolio-photo-grid figcaption{left:6px !important;top:6px !important;font-size:10px !important;padding:4px 8px !important}}
 </style>
 </helmet>
 
@@ -93,9 +94,9 @@ img{display:block;max-width:100%}
   </div>
 </section>
 
-<section data-screen-label="Gallery" aria-label="Gallery" style="padding:0 clamp(20px,4vw,48px) clamp(72px,10vw,140px)">
+<section id="gallery" data-screen-label="Gallery" aria-label="Gallery" style="padding:0 clamp(20px,4vw,48px) clamp(72px,10vw,140px)">
   <div style="max-width:1280px;margin:0 auto">
-    <sc-if value="{{ masonry }}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{ masonry }}" hint-placeholder-val="{{ false }}">
       <div style="columns:{{ cols }} 260px;column-gap:16px">
         <sc-for list="{{ photos }}" as="p" hint-placeholder-count="9">
           <figure style="margin:0 0 16px;break-inside:avoid;position:relative;display:inline-block;width:100%;vertical-align:top">
@@ -107,8 +108,8 @@ img{display:block;max-width:100%}
         </sc-for>
       </div>
     </sc-if>
-    <sc-if value="{{ uniform }}" hint-placeholder-val="{{ false }}">
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,{{ minW }}),1fr));gap:16px">
+    <sc-if value="{{ uniform }}" hint-placeholder-val="{{ true }}">
+      <div class="portfolio-photo-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,{{ minW }}),1fr));gap:16px">
         <sc-for list="{{ photos }}" as="p" hint-placeholder-count="9">
           <figure style="margin:0;position:relative">
             <button onClick="{{ p.open }}" aria-label="View larger: {{ p.alt }}" style="all:unset;cursor:zoom-in;display:block;width:100%;border-radius:20px;overflow:hidden;background:#DCD4CC">
@@ -155,7 +156,7 @@ img{display:block;max-width:100%}
   </div>
 </sc-if>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Masonry&quot;,&quot;Uniform&quot;],&quot;default&quot;:&quot;Masonry&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Airy&quot;,&quot;Medium&quot;,&quot;Dense&quot;],&quot;default&quot;:&quot;Medium&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Masonry&quot;,&quot;Uniform&quot;],&quot;default&quot;:&quot;Uniform&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Airy&quot;,&quot;Medium&quot;,&quot;Dense&quot;],&quot;default&quot;:&quot;Medium&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 const B = 'photos/client-results-brows/';
 const PHOTOS = [
   { src: B + 'powder-brows-client-2026-12.jpg', alt: 'Powder brows by Carly', tag: 'Powder brows' },
@@ -228,7 +229,7 @@ class Component extends DCLogic {
     const { filter, lb } = this.state;
     const list = this.list();
     const density = this.props.density ?? 'Medium';
-    const masonry = (this.props.layout ?? 'Masonry') === 'Masonry';
+    const masonry = (this.props.layout ?? 'Uniform') === 'Masonry';
     const stopAnd = fn => e => { e.stopPropagation(); fn(); };
     return {
       filters: FILTERS.map(label => ({
