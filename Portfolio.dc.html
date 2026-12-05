@@ -96,6 +96,20 @@ img{display:block;max-width:100%}
 
 <section id="gallery" data-screen-label="Gallery" aria-label="Gallery" style="padding:0 clamp(20px,4vw,48px) clamp(72px,10vw,140px)">
   <div style="max-width:1280px;margin:0 auto">
+    <sc-if value="{{ staged }}">
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,24px);align-items:start">
+        <sc-for list="{{ stages }}" as="stage" hint-placeholder-count="3">
+          <section style="min-width:0;display:grid;gap:12px">
+            <h2 style="margin:0;font-size:clamp(18px,2.4vw,30px);font-weight:400">{{ stage.label }}</h2>
+            <sc-for list="{{ stage.photos }}" as="p">
+              <button onClick="{{ p.open }}" aria-label="View larger: {{ p.alt }}" style="all:unset;cursor:zoom-in;display:block;width:100%;border-radius:clamp(10px,2vw,20px);overflow:hidden;background:#DCD4CC">
+                <img loading="lazy" decoding="async" src="{{ p.src }}" alt="{{ p.alt }}" style="width:100%;aspect-ratio:4/5;object-fit:cover">
+              </button>
+            </sc-for>
+          </section>
+        </sc-for>
+      </div>
+    </sc-if>
     <sc-if value="{{ masonry }}" hint-placeholder-val="{{ false }}">
       <div style="columns:{{ cols }} 260px;column-gap:16px">
         <sc-for list="{{ photos }}" as="p" hint-placeholder-count="9">
@@ -159,16 +173,16 @@ img{display:block;max-width:100%}
 <script type="text/x-dc" data-dc-script data-props="{&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Masonry&quot;,&quot;Uniform&quot;],&quot;default&quot;:&quot;Uniform&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Airy&quot;,&quot;Medium&quot;,&quot;Dense&quot;],&quot;default&quot;:&quot;Medium&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 const B = 'photos/client-results-brows/';
 const PHOTOS = [
-  { src: B + 'powder-brows-client-2026-12.jpg', alt: 'Powder brows by Carly', tag: 'Powder brows' },
-  { src: B + 'client-fresh-brows-05.jpg', alt: 'Fresh powder brows right after the appointment', tag: 'Powder brows' },
-  { src: B + 'healed-ombre-brow-closeup.jpg', alt: 'Healed ombré brow close-up', tag: 'Powder brows' },
-  { src: B + 'client-ombre-brows-01.jpg', alt: 'Fresh ombré brows', tag: 'Powder brows' },
-  { src: B + 'client-fresh-brows-03.jpg', alt: 'Fresh powder brows', tag: 'Powder brows' },
-  { src: B + 'client-fresh-brows-04.jpg', alt: 'Fresh powder brows', tag: 'Powder brows' },
-  { src: B + 'client-fresh-brows-06.jpg', alt: 'Fresh powder brows', tag: 'Powder brows' },
-  { src: B + 'client-disco-cake-ombre-brows.jpg', alt: 'Client celebrating with fresh ombré brows', tag: 'Powder brows' },
-  { src: B + 'nano-brows-client-original-2026-11.jpg', alt: 'Nano brow hair strokes by Carly', tag: 'Nano brows' },
-  { src: B + 'healed-brow-closeup-02.jpg', alt: 'Healed brow close-up', tag: 'Nano brows' },
+  { src: B + 'powder-brows-client-2026-12.jpg', alt: 'Powder brows by Carly', tag: 'Powder brows', stage: 'After' },
+  { src: B + 'client-fresh-brows-05.jpg', alt: 'Fresh powder brows right after the appointment', tag: 'Powder brows', stage: 'After' },
+  { src: B + 'healed-ombre-brow-closeup.jpg', alt: 'Healed ombré brow close-up', tag: 'Powder brows', stage: 'Healed' },
+  { src: B + 'client-ombre-brows-01.jpg', alt: 'Fresh ombré brows', tag: 'Powder brows', stage: 'After' },
+  { src: B + 'client-fresh-brows-03.jpg', alt: 'Fresh powder brows', tag: 'Powder brows', stage: 'After' },
+  { src: B + 'client-fresh-brows-04.jpg', alt: 'Fresh powder brows', tag: 'Powder brows', stage: 'After' },
+  { src: B + 'client-fresh-brows-06.jpg', alt: 'Fresh powder brows', tag: 'Powder brows', stage: 'After' },
+  { src: B + 'client-disco-cake-ombre-brows.jpg', alt: 'Client celebrating with fresh ombré brows', tag: 'Powder brows', stage: 'After' },
+  { src: B + 'nano-brows-client-original-2026-11.jpg', alt: 'Brow hair strokes by Carly', tag: 'Hair strokes', stage: 'After' },
+  { src: B + 'healed-brow-closeup-02.jpg', alt: 'Healed brow close-up', tag: 'Hair strokes', stage: 'Healed' },
   { src: B + 'saline-lightening-brightened.webp', alt: 'Brow pigment before and after saline lightening', tag: 'Saline removal' },
 ];
 const P = 'instagram/posts/';
@@ -219,6 +233,8 @@ class Component extends DCLogic {
   renderVals() {
     const { filter, lb } = this.state;
     const list = this.list();
+    const staged = filter === 'Powder brows' || filter === 'Hair strokes';
+    const photos = list.map((p, i) => ({ ...p, open: () => this.setLb(i) }));
     const density = this.props.density ?? 'Medium';
     const masonry = (this.props.layout ?? 'Uniform') === 'Masonry';
     const stopAnd = fn => e => { e.stopPropagation(); fn(); };
@@ -229,8 +245,9 @@ class Component extends DCLogic {
         pick: () => this.setState({ filter: label }),
         bg: filter === label ? '#15120F' : 'transparent', fg: filter === label ? '#F3EDE5' : '#15120F'
       })),
-      photos: list.map((p, i) => ({ ...p, open: () => this.setLb(i) })),
-      masonry, uniform: !masonry,
+      photos, staged,
+      stages: ['Before', 'After', 'Healed'].map(label => ({ label, photos: photos.filter(p => p.stage === label) })),
+      masonry: !staged && masonry, uniform: !staged && !masonry,
       reels: REELS, reelRef: this.reelRef,
       reelPrev: () => this.scrollReels(-1), reelNext: () => this.scrollReels(1),
       reelPause: () => { this.reelPaused = true; }, reelResume: () => { this.reelPaused = false; },
