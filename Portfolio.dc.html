@@ -38,6 +38,12 @@ a{color:#15120F;text-underline-offset:4px}
 a:hover{color:#6B5A4E}
 img{display:block;max-width:100%}
 @media (max-width:640px){.portfolio-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}.portfolio-photo-grid figcaption{left:6px !important;top:6px !important;font-size:10px !important;padding:4px 8px !important}}
+/* Show the entire saline comparison at its original proportions. */
+.saline-comparison{width:min(100%,540px);margin-inline:auto}
+.saline-comparison.saline-comparison{display:block!important;columns:auto!important}
+.saline-comparison figure{display:block!important}
+.saline-comparison img{display:block;width:100%;height:auto;aspect-ratio:auto!important;object-fit:contain!important;transform:none!important}
+.saline-comparison figcaption{position:static!important;width:fit-content;margin:8px auto 0}
 </style>
 </helmet>
 
@@ -110,7 +116,7 @@ img{display:block;max-width:100%}
       </div>
     </sc-if>
     <sc-if value="{{ masonry }}" hint-placeholder-val="{{ false }}">
-      <div style="columns:{{ cols }} 260px;column-gap:16px">
+      <div class="{{ comparisonClass }}" style="columns:{{ cols }} 260px;column-gap:16px">
         <sc-for list="{{ photos }}" as="p" hint-placeholder-count="9">
           <figure style="margin:0 0 16px;break-inside:avoid;position:relative;display:inline-block;width:100%;vertical-align:top">
             <button onClick="{{ p.open }}" aria-label="View larger: {{ p.alt }}" style="all:unset;cursor:zoom-in;display:block;width:100%;border-radius:20px;overflow:hidden;background:#DCD4CC">
@@ -122,7 +128,7 @@ img{display:block;max-width:100%}
       </div>
     </sc-if>
     <sc-if value="{{ uniform }}" hint-placeholder-val="{{ true }}">
-      <div class="portfolio-photo-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,{{ minW }}),1fr));gap:16px">
+      <div class="portfolio-photo-grid {{ comparisonClass }}" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,{{ minW }}),1fr));gap:16px">
         <sc-for list="{{ photos }}" as="p" hint-placeholder-count="9">
           <figure style="margin:0;position:relative">
             <button onClick="{{ p.open }}" aria-label="View larger: {{ p.alt }}" style="all:unset;cursor:zoom-in;display:block;width:100%;border-radius:20px;overflow:hidden;background:#DCD4CC">
@@ -243,7 +249,7 @@ class Component extends DCLogic {
         pick: () => this.setState({ filter: label }),
         bg: filter === label ? '#15120F' : 'transparent', fg: filter === label ? '#F3EDE5' : '#15120F'
       })),
-      photos, staged,
+      photos, staged, comparisonClass: filter === 'Saline removal' ? 'saline-comparison' : '',
       stages: ['Before', 'After', 'Healed'].map(label => ({ label, photos: photos.filter(p => p.stage === label) })),
       masonry: !staged && masonry, uniform: !staged && !masonry,
       reels: REELS, reelRef: this.reelRef,
