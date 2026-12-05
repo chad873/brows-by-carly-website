@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="soften" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+    <feColorMatrix in="SourceGraphic" type="luminanceToAlpha"/>
+    <feComponentTransfer>
+      <feFuncA type="table" tableValues="0 0 0 0 0 0 0.025 0.075 0.12"/>
+    </feComponentTransfer>
+    <feComposite in2="SourceGraphic" operator="over"/>
+  </filter>
+</svg>
