@@ -51,6 +51,7 @@ img[src$="saline-removal-brow-comparison.jpg"],
 .saline-comparison button:has(img[src$="saline-removal-brow-comparison.jpg"])::after{filter:url("/photos/hair-strokes-highlights.svg#soften")}
 .saline-comparison figcaption{position:static!important;width:fit-content;margin:8px auto 0}
 /* Match the viewing angle and brow size of the Hair Strokes After portrait. */
+.powder-stage-grid { width:80%; margin-inline:auto; }
 img[src$="hair-strokes-before-6860.jpg"].stage-portrait { transform:translate(24%,-6%) rotate(-148deg) scale(2); }
 img[src$="hair-strokes-healed-5912.jpeg"].stage-portrait { transform:translate(6.5%,9.5%) rotate(14deg) scale(1.82); }
 img[src$="hair-strokes-before-6860.jpg"],
@@ -114,7 +115,7 @@ img[src$="hair-strokes-healed-5912.jpeg"] { filter:url("/photos/hair-strokes-hig
 <section id="gallery" data-screen-label="Gallery" aria-label="Gallery" style="padding:0 clamp(20px,4vw,48px) clamp(72px,10vw,140px)">
   <div style="max-width:1280px;margin:0 auto">
     <sc-if value="{{ staged }}">
-      <div style="display:grid;grid-template-columns:repeat({{ stageCount }},minmax(0,1fr));gap:clamp(8px,2vw,24px);align-items:start">
+      <div class="{{ stageGridClass }}" style="display:grid;grid-template-columns:repeat({{ stageCount }},minmax(0,1fr));gap:clamp(8px,2vw,24px);align-items:start">
         <sc-for list="{{ stages }}" as="stage" hint-placeholder-count="3">
           <section aria-label="{{ stage.label }}" style="min-width:0;display:grid;gap:12px">
             <sc-for list="{{ stage.photos }}" as="p">
@@ -264,7 +265,7 @@ class Component extends DCLogic {
         bg: filter === label ? '#15120F' : 'transparent', fg: filter === label ? '#F3EDE5' : '#15120F'
       })),
       photos, staged, comparisonClass: filter === 'Saline removal' ? 'saline-comparison' : '',
-      stages, stageCount: stages.length,
+      stages, stageCount: stages.length, stageGridClass: filter === 'Powder brows' ? 'powder-stage-grid' : '',
       masonry: !staged && masonry, uniform: !staged && !masonry,
       reels: REELS, reelRef: this.reelRef,
       reelPrev: () => this.scrollReels(-1), reelNext: () => this.scrollReels(1),
